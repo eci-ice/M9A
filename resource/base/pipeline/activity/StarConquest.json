@@ -1,0 +1,1482 @@
+{
+    "StarConquest": {
+        "desc": "「群星征服战」任务入口：牌局内（整局结算/评级提升/道中结算/准备/商人）直接接管，否则走活动页导航；其它界面经 [JumpBack]ReturnMain 回主界面",
+        "next": [
+            "StarConquestStrayTrain",
+            "StarConquestTrainPopup",
+            "StarConquestBattleWait",
+            "StarConquestFinal",
+            "StarConquestRankUp",
+            "StarConquestPrep",
+            "StarConquestMerchant",
+            "StarConquestHub",
+            "StarConquestRegion",
+            "StarConquestStartChallenge",
+            "[JumpBack]StarConquestMainEntry"
+        ]
+    },
+    "StarConquestMainEntry": {
+        "desc": "主页：左侧有「仓库」等功能项说明在主页；活动图标位置固定，按坐标直接点右上角",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    30,
+                    330,
+                    125,
+                    85
+                ],
+                "expected": [
+                    "仓库"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    956,
+                    120
+                ]
+            }
+        },
+        "post_wait_freezes": 400,
+        "next": [
+            "StarConquestStartChallenge"
+        ]
+    },
+    "StarConquestStartChallenge": {
+        "desc": "右下「开始挑战」：活动页点一次进群星征服战主页，主页再点一次进「选择星域」，两页同一按钮位置，所以自循环复用",
+        "max_hit": 6,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    930,
+                    545,
+                    310,
+                    100
+                ],
+                "expected": [
+                    "开始挑战"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": true
+            }
+        },
+        "next": [
+            "StarConquestRegion",
+            "StarConquestStartChallenge"
+        ]
+    },
+    "StarConquestRegion": {
+        "desc": "「选择星域」：直接点下方确认进入选择远征经理",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    540,
+                    10,
+                    200,
+                    55
+                ],
+                "expected": [
+                    "选择星域"
+                ]
+            }
+        },
+        "next": [
+            "StarConquestRegionGate",
+            "StarConquestRegionConfirm"
+        ]
+    },
+    "StarConquestRegionConfirm": {
+        "desc": "选择星域的「确认」按钮",
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    640,
+                    626
+                ]
+            }
+        },
+        "post_delay": 800,
+        "next": [
+            "StarConquestManager"
+        ]
+    },
+    "StarConquestManager": {
+        "desc": "「选择远征经理」：点第 2 个槽位（阿尔古斯），随后由名字校验节点确认",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    530,
+                    10,
+                    220,
+                    55
+                ],
+                "expected": [
+                    "选择远征经理"
+                ]
+            }
+        },
+        "next": [
+            "StarConquestManagerPick2"
+        ]
+    },
+    "StarConquestManagerConfirm": {
+        "desc": "选择远征经理的「确认」",
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    640,
+                    626
+                ]
+            }
+        },
+        "post_delay": 800,
+        "next": [
+            "StarConquestMembers"
+        ]
+    },
+    "StarConquestMembers": {
+        "desc": "「选择远征团员」：依次点满 4 个槽位，再由计数校验节点确认到 4/4",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    530,
+                    10,
+                    220,
+                    55
+                ],
+                "expected": [
+                    "选择远征团员"
+                ]
+            }
+        },
+        "next": [
+            "StarConquestMember1"
+        ]
+    },
+    "StarConquestMember1": {
+        "desc": "点第 1 位团员（计数没涨就重点，最多 5 次，满上限直接进下一步）",
+        "max_hit": 5,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    215,
+                    300
+                ]
+            }
+        },
+        "post_delay": 700,
+        "next": [
+            "StarConquestMemberCount1",
+            "StarConquestMember1",
+            "StarConquestMember2"
+        ]
+    },
+    "StarConquestMember2": {
+        "desc": "点第 2 位团员（计数没涨就重点，最多 5 次，满上限直接进下一步）",
+        "max_hit": 5,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    570,
+                    300
+                ]
+            }
+        },
+        "post_delay": 700,
+        "next": [
+            "StarConquestMemberCount2",
+            "StarConquestMember2",
+            "StarConquestMember3"
+        ]
+    },
+    "StarConquestMember3": {
+        "desc": "点第 3 位团员（计数没涨就重点，最多 5 次，满上限直接进下一步）",
+        "max_hit": 5,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    930,
+                    300
+                ]
+            }
+        },
+        "post_delay": 700,
+        "next": [
+            "StarConquestMemberCount3",
+            "StarConquestMember3",
+            "StarConquestMember4"
+        ]
+    },
+    "StarConquestMember4": {
+        "desc": "点第 4 位团员（计数没涨就重点，最多 5 次，满上限直接进下一步）",
+        "max_hit": 5,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1200,
+                    300
+                ]
+            }
+        },
+        "post_delay": 700,
+        "next": [
+            "StarConquestMemberCount4",
+            "StarConquestMember4",
+            "StarConquestStartExpedition"
+        ]
+    },
+    "StarConquestStartExpedition": {
+        "desc": "「开始远征」：进入牌局",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    500,
+                    585,
+                    280,
+                    80
+                ],
+                "expected": [
+                    "开始远征"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": true
+            }
+        },
+        "post_delay": 1200,
+        "next": [
+            "StarConquestMerchant",
+            "StarConquestPrep"
+        ]
+    },
+    "StarConquestMerchant": {
+        "desc": "「偶遇商人」：中间是「高风险高回报」就点左边第一个，否则点中间",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    530,
+                    10,
+                    200,
+                    55
+                ],
+                "expected": [
+                    "偶遇商人"
+                ]
+            }
+        },
+        "next": [
+            "StarConquestMerchantRisky",
+            "StarConquestMerchantTake"
+        ]
+    },
+    "StarConquestMerchantRisky": {
+        "desc": "中间卡是「高风险高回报」→ 点左侧第一个",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    560,
+                    335,
+                    185,
+                    45
+                ],
+                "expected": [
+                    "高风险高回报"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    230,
+                    350
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "StarConquestPrep"
+        ]
+    },
+    "StarConquestMerchantTake": {
+        "desc": "普通商人选项：直接点中间那张",
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    640,
+                    350
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "StarConquestPrep"
+        ]
+    },
+    "StarConquestPrep": {
+        "desc": "准备阶段锚点（右上「效果总览」）：第一回合（Lv.1）升级两次就进战斗；满级（MAX/Lv.12）直接去训练；其余回合固定点 10 下升级再进训练",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    988,
+                    20,
+                    125,
+                    45
+                ],
+                "expected": [
+                    "效果总览"
+                ]
+            }
+        },
+        "next": [
+            "StarConquestFirstRound",
+            "StarConquestWagonMax",
+            "StarConquestUp1"
+        ]
+    },
+    "StarConquestNoStar": {
+        "desc": "「小小星辉不足」提示（右侧堆叠 toast）：命中说明这一轮已花不动，可以进战斗了",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1000,
+                    85,
+                    235,
+                    80
+                ],
+                "expected": [
+                    "小小星辉不足"
+                ]
+            }
+        },
+        "next": [
+            "StarConquestPrepareTraining"
+        ]
+    },
+    "StarConquestTrainLoop": {
+        "desc": "点「突击训练」，等 1.2 秒再判断：弹出「选择训练」就选，出现「小小星辉不足」就进战斗；max_hit 只作死循环兜底",
+        "max_hit": 200,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    305,
+                    650
+                ]
+            }
+        },
+        "post_delay": 1200,
+        "next": [
+            "StarConquestTrainPopup",
+            "StarConquestTrainNoStar",
+            "StarConquestTrainLoop"
+        ]
+    },
+    "StarConquestTrainPopup": {
+        "desc": "「选择训练」弹窗：先找王牌演员（优先），再找所有团员，都没有就点中间",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    535,
+                    15,
+                    210,
+                    45
+                ],
+                "expected": [
+                    "选择训练"
+                ]
+            }
+        },
+        "next": [
+            "StarConquestPickAceL",
+            "StarConquestPickAceM",
+            "StarConquestPickAceR",
+            "StarConquestPickAllL",
+            "StarConquestPickAllM",
+            "StarConquestPickAllR",
+            "StarConquestPickMid"
+        ]
+    },
+    "StarConquestPickAceL": {
+        "desc": "训练选项：L 位标签含「王牌」就选它",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    150,
+                    348,
+                    175,
+                    42
+                ],
+                "expected": [
+                    "王牌"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    230,
+                    400
+                ]
+            }
+        },
+        "post_delay": 700,
+        "next": [
+            "StarConquestTrainLoop"
+        ]
+    },
+    "StarConquestPickAceM": {
+        "desc": "训练选项：M 位标签含「王牌」就选它",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    560,
+                    348,
+                    175,
+                    42
+                ],
+                "expected": [
+                    "王牌"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    645,
+                    400
+                ]
+            }
+        },
+        "post_delay": 700,
+        "next": [
+            "StarConquestTrainLoop"
+        ]
+    },
+    "StarConquestPickAceR": {
+        "desc": "训练选项：R 位标签含「王牌」就选它",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    985,
+                    348,
+                    175,
+                    42
+                ],
+                "expected": [
+                    "王牌"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1055,
+                    400
+                ]
+            }
+        },
+        "post_delay": 700,
+        "next": [
+            "StarConquestTrainLoop"
+        ]
+    },
+    "StarConquestPickAllL": {
+        "desc": "训练选项：L 位标签含「所有」就选它",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    150,
+                    348,
+                    175,
+                    42
+                ],
+                "expected": [
+                    "所有"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    230,
+                    400
+                ]
+            }
+        },
+        "post_delay": 700,
+        "next": [
+            "StarConquestTrainLoop"
+        ]
+    },
+    "StarConquestPickAllM": {
+        "desc": "训练选项：M 位标签含「所有」就选它",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    560,
+                    348,
+                    175,
+                    42
+                ],
+                "expected": [
+                    "所有"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    645,
+                    400
+                ]
+            }
+        },
+        "post_delay": 700,
+        "next": [
+            "StarConquestTrainLoop"
+        ]
+    },
+    "StarConquestPickAllR": {
+        "desc": "训练选项：R 位标签含「所有」就选它",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    985,
+                    348,
+                    175,
+                    42
+                ],
+                "expected": [
+                    "所有"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1055,
+                    400
+                ]
+            }
+        },
+        "post_delay": 700,
+        "next": [
+            "StarConquestTrainLoop"
+        ]
+    },
+    "StarConquestPickMid": {
+        "desc": "三个选项都不是王牌/所有时，点中间那个",
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    645,
+                    400
+                ]
+            }
+        },
+        "post_delay": 700,
+        "next": [
+            "StarConquestTrainLoop"
+        ]
+    },
+    "StarConquestBattleBtn": {
+        "desc": "右侧中部「Battle」按钮：进战斗",
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1135,
+                    320
+                ]
+            }
+        },
+        "post_delay": 1500,
+        "next": [
+            "StarConquestBattle2x",
+            "StarConquestBattleWait"
+        ]
+    },
+    "StarConquestBattle2x": {
+        "desc": "战斗倍速：15 秒内看到 1x 就点一下切到 2x，然后等结算；没看到就直接等结算",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1160,
+                    30,
+                    90,
+                    50
+                ],
+                "expected": [
+                    "1x"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1205,
+                    55
+                ]
+            }
+        },
+        "timeout": 8000,
+        "next": [
+            "StarConquestBattleWait"
+        ]
+    },
+    "StarConquestWagonMax": {
+        "desc": "大篷车已满级：徽记显示 MAX，等级显示 Lv.12。MAX 是描边艺术字 OCR 认不出，所以同时接受数字 Lv.12；命中就跳过升级直接去突击训练",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    392,
+                    608,
+                    118,
+                    112
+                ],
+                "expected": [
+                    "MAX",
+                    "Lv\\.12$"
+                ]
+            }
+        },
+        "next": [
+            "StarConquestPrepareTraining"
+        ]
+    },
+    "StarConquestBattleWait": {
+        "desc": "等战斗结束：每 3 秒点一下（结算页点任意处即可关闭）；若弹出「选择训练」就地选掉；再看是整局结算/评级提升/商人/准备阶段，都没有就继续等",
+        "max_hit": 200,
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    640,
+                    668
+                ]
+            }
+        },
+        "post_delay": 3000,
+        "next": [
+            "StarConquestStrayTrain",
+            "StarConquestFinal",
+            "StarConquestRankUp",
+            "StarConquestMerchant",
+            "StarConquestPrep",
+            "StarConquestBattleWait"
+        ]
+    },
+    "StarConquestFinal": {
+        "desc": "整局结算页：右下有「查看阵容」（LOSE/WIN 都有）。点面板外空白返回群星征服战主页，再决定要不要开下一局",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    840,
+                    485,
+                    240,
+                    65
+                ],
+                "expected": [
+                    "查看阵容"
+                ]
+            }
+        },
+        "next": [
+            "StarConquestFinalClose"
+        ]
+    },
+    "StarConquestFinalClose": {
+        "desc": "点结算面板外侧的空白处，退回群星征服战主页",
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    150,
+                    650
+                ]
+            }
+        },
+        "post_delay": 1500,
+        "next": [
+            "StarConquestRankUp",
+            "StarConquestLoop"
+        ]
+    },
+    "StarConquestRankUp": {
+        "desc": "整局结算后的「评级提升」页：点空白关闭，之后才回到群星征服战主页",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    515,
+                    105,
+                    250,
+                    65
+                ],
+                "expected": [
+                    "评级提升"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    640,
+                    690
+                ]
+            }
+        },
+        "post_delay": 1200,
+        "next": [
+            "StarConquestLoop"
+        ]
+    },
+    "StarConquestHub": {
+        "desc": "群星征服战主页（左侧有「友商人气榜」）：点右下「开始挑战」进选择星域",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    105,
+                    385,
+                    200,
+                    115
+                ],
+                "expected": [
+                    "友商人气榜"
+                ]
+            }
+        },
+        "next": [
+            "StarConquestStartChallenge"
+        ]
+    },
+    "StarConquestTrainNoStar": {
+        "desc": "突击训练也花不动了：进战斗",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1000,
+                    85,
+                    235,
+                    80
+                ],
+                "expected": [
+                    "小小星辉不足"
+                ]
+            }
+        },
+        "next": [
+            "StarConquestBattleBtn"
+        ]
+    },
+    "StarConquestDone": {
+        "desc": "局数跑满后停在群星征服战主页收尾（由 StarConquestLoop 走满后落到这里）",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    105,
+                    385,
+                    200,
+                    115
+                ],
+                "expected": [
+                    "友商人气榜"
+                ]
+            }
+        },
+        "focus": {
+            "Node.Action.Starting": {
+                "content": "$Task.StarConquest.done",
+                "display": [
+                    "log",
+                    "toast"
+                ]
+            }
+        }
+    },
+    "StarConquestFirstRound": {
+        "desc": "第一回合：大篷车等级徽记是 Lv.1。这里必须用行尾锚定的 Lv\\.1$，否则 Lv.12（满级）会因为包含 Lv.1 被误判成第一回合",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    395,
+                    682,
+                    120,
+                    38
+                ],
+                "expected": [
+                    "Lv\\.1$"
+                ]
+            }
+        },
+        "next": [
+            "StarConquestFirstUp1"
+        ]
+    },
+    "StarConquestFirstUp1": {
+        "desc": "第一回合第 1 下升级大篷车",
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    435,
+                    650
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "StarConquestFirstUp2"
+        ]
+    },
+    "StarConquestFirstUp2": {
+        "desc": "第一回合第 2 下升级大篷车，然后直接进战斗（这一回合不点突击训练）",
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    435,
+                    650
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "StarConquestBattleBtn"
+        ]
+    },
+    "StarConquestPrepareTraining": {
+        "desc": "进入突击训练前的静置：升级阶段点的那些「小小星辉不足」toast 要在右侧停留几秒才散，先等它散掉，避免残影把训练误判成花不动",
+        "recognition": {
+            "type": "DirectHit"
+        },
+        "pre_delay": 3000,
+        "next": [
+            "StarConquestTrainLoop"
+        ]
+    },
+    "StarConquestUp1": {
+        "desc": "升级大篷车第 1/10 下（单回合上限 10 次：max_hit 按整任务累计，所以用 10 个独立节点实现）",
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    435,
+                    650
+                ]
+            }
+        },
+        "post_delay": 500,
+        "next": [
+            "StarConquestUp2"
+        ]
+    },
+    "StarConquestUp2": {
+        "desc": "升级大篷车第 2/10 下（单回合上限 10 次：max_hit 按整任务累计，所以用 10 个独立节点实现）",
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    435,
+                    650
+                ]
+            }
+        },
+        "post_delay": 500,
+        "next": [
+            "StarConquestUp3"
+        ]
+    },
+    "StarConquestUp3": {
+        "desc": "升级大篷车第 3/10 下（单回合上限 10 次：max_hit 按整任务累计，所以用 10 个独立节点实现）",
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    435,
+                    650
+                ]
+            }
+        },
+        "post_delay": 500,
+        "next": [
+            "StarConquestUp4"
+        ]
+    },
+    "StarConquestUp4": {
+        "desc": "升级大篷车第 4/10 下（单回合上限 10 次：max_hit 按整任务累计，所以用 10 个独立节点实现）",
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    435,
+                    650
+                ]
+            }
+        },
+        "post_delay": 500,
+        "next": [
+            "StarConquestUp5"
+        ]
+    },
+    "StarConquestUp5": {
+        "desc": "升级大篷车第 5/10 下（单回合上限 10 次：max_hit 按整任务累计，所以用 10 个独立节点实现）",
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    435,
+                    650
+                ]
+            }
+        },
+        "post_delay": 500,
+        "next": [
+            "StarConquestUp6"
+        ]
+    },
+    "StarConquestUp6": {
+        "desc": "升级大篷车第 6/10 下（单回合上限 10 次：max_hit 按整任务累计，所以用 10 个独立节点实现）",
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    435,
+                    650
+                ]
+            }
+        },
+        "post_delay": 500,
+        "next": [
+            "StarConquestUp7"
+        ]
+    },
+    "StarConquestUp7": {
+        "desc": "升级大篷车第 7/10 下（单回合上限 10 次：max_hit 按整任务累计，所以用 10 个独立节点实现）",
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    435,
+                    650
+                ]
+            }
+        },
+        "post_delay": 500,
+        "next": [
+            "StarConquestUp8"
+        ]
+    },
+    "StarConquestUp8": {
+        "desc": "升级大篷车第 8/10 下（单回合上限 10 次：max_hit 按整任务累计，所以用 10 个独立节点实现）",
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    435,
+                    650
+                ]
+            }
+        },
+        "post_delay": 500,
+        "next": [
+            "StarConquestUp9"
+        ]
+    },
+    "StarConquestUp9": {
+        "desc": "升级大篷车第 9/10 下（单回合上限 10 次：max_hit 按整任务累计，所以用 10 个独立节点实现）",
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    435,
+                    650
+                ]
+            }
+        },
+        "post_delay": 500,
+        "next": [
+            "StarConquestUp10"
+        ]
+    },
+    "StarConquestUp10": {
+        "desc": "升级大篷车第 10/10 下（单回合上限 10 次：max_hit 按整任务累计，所以用 10 个独立节点实现）",
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    435,
+                    650
+                ]
+            }
+        },
+        "post_delay": 500,
+        "next": [
+            "StarConquestPrepareTraining"
+        ]
+    },
+    "StarConquestLoop": {
+        "desc": "整局结束后回到活动页：max_hit 就是「刷几局」，走满即停（停在活动页收尾）。它按整任务累计，和局数语义一致",
+        "max_hit": 10,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    105,
+                    385,
+                    200,
+                    115
+                ],
+                "expected": [
+                    "友商人气榜"
+                ]
+            }
+        },
+        "next": [
+            "StarConquestStartChallenge"
+        ]
+    },
+    "StarConquestRegionGate": {
+        "desc": "关卡选择门控：默认「最新」时 expected 是永不命中的占位，直接跳过拖动去确认；选了具体关卡才会被覆写成「选择星域」（恒真），于是先去拖列表",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    540,
+                    10,
+                    200,
+                    55
+                ],
+                "expected": [
+                    "__NONE__"
+                ]
+            }
+        },
+        "next": [
+            "StarConquestRegionLeft1"
+        ]
+    },
+    "StarConquestRegionPickL": {
+        "desc": "星域第 L 位：标题命中选项指定的关卡名就点它",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    145,
+                    465,
+                    190,
+                    58
+                ],
+                "expected": [
+                    "__NONE__"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    250,
+                    300
+                ]
+            }
+        },
+        "post_delay": 600,
+        "next": [
+            "StarConquestRegionConfirm"
+        ]
+    },
+    "StarConquestRegionPickM": {
+        "desc": "星域第 M 位：标题命中选项指定的关卡名就点它",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    565,
+                    465,
+                    195,
+                    58
+                ],
+                "expected": [
+                    "__NONE__"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    665,
+                    300
+                ]
+            }
+        },
+        "post_delay": 600,
+        "next": [
+            "StarConquestRegionConfirm"
+        ]
+    },
+    "StarConquestRegionPickR": {
+        "desc": "星域第 R 位：标题命中选项指定的关卡名就点它",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    985,
+                    465,
+                    195,
+                    58
+                ],
+                "expected": [
+                    "__NONE__"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1090,
+                    300
+                ]
+            }
+        },
+        "post_delay": 600,
+        "next": [
+            "StarConquestRegionConfirm"
+        ]
+    },
+    "StarConquestManagerPick2": {
+        "desc": "经理槽位 2 位置固定，只点这一个；校验不过就重点（最多 3 次），到上限直接确认",
+        "max_hit": 3,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    280,
+                    480
+                ]
+            }
+        },
+        "post_delay": 800,
+        "next": [
+            "StarConquestManagerCheck2"
+        ]
+    },
+    "StarConquestManagerCheck2": {
+        "desc": "校验槽位 2 是否为阿尔古斯（认说明文字「王牌演员」）：通过就确认，否则重点槽位 2",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    95,
+                    205,
+                    620,
+                    50
+                ],
+                "expected": [
+                    "王牌演员"
+                ]
+            }
+        },
+        "next": [
+            "StarConquestManagerConfirm",
+            "StarConquestManagerPick2"
+        ]
+    },
+    "StarConquestMemberCount1": {
+        "desc": "校验计数到 1/4；到了才进入下一张（第 4 张到了才允许开始远征）",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    600,
+                    548,
+                    95,
+                    42
+                ],
+                "expected": [
+                    "1/4"
+                ]
+            }
+        },
+        "next": [
+            "StarConquestMember2"
+        ]
+    },
+    "StarConquestMemberCount2": {
+        "desc": "校验计数到 2/4；到了才进入下一张（第 4 张到了才允许开始远征）",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    600,
+                    548,
+                    95,
+                    42
+                ],
+                "expected": [
+                    "2/4"
+                ]
+            }
+        },
+        "next": [
+            "StarConquestMember3"
+        ]
+    },
+    "StarConquestMemberCount3": {
+        "desc": "校验计数到 3/4；到了才进入下一张（第 4 张到了才允许开始远征）",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    600,
+                    548,
+                    95,
+                    42
+                ],
+                "expected": [
+                    "3/4"
+                ]
+            }
+        },
+        "next": [
+            "StarConquestMember4"
+        ]
+    },
+    "StarConquestMemberCount4": {
+        "desc": "校验计数到 4/4；到了才进入下一张（第 4 张到了才允许开始远征）",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    600,
+                    548,
+                    95,
+                    42
+                ],
+                "expected": [
+                    "4/4"
+                ]
+            }
+        },
+        "next": [
+            "StarConquestStartExpedition"
+        ]
+    },
+    "StarConquestRegionLeft1": {
+        "desc": "拖到最左页：近邻星系I / 近邻星系II / 遥远星域I —— 第 1/3 次拖动（展开成独立节点，避免 max_hit 按整任务累计导致后续局失效）",
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    220,
+                    300
+                ],
+                "end": [
+                    1150,
+                    300
+                ],
+                "duration": 320
+            }
+        },
+        "post_delay": 700,
+        "next": [
+            "StarConquestRegionLeft2"
+        ]
+    },
+    "StarConquestRegionLeft2": {
+        "desc": "拖到最左页：近邻星系I / 近邻星系II / 遥远星域I —— 第 2/3 次拖动（展开成独立节点，避免 max_hit 按整任务累计导致后续局失效）",
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    220,
+                    300
+                ],
+                "end": [
+                    1150,
+                    300
+                ],
+                "duration": 320
+            }
+        },
+        "post_delay": 700,
+        "next": [
+            "StarConquestRegionLeft3"
+        ]
+    },
+    "StarConquestRegionLeft3": {
+        "desc": "拖到最左页：近邻星系I / 近邻星系II / 遥远星域I —— 第 3/3 次拖动（展开成独立节点，避免 max_hit 按整任务累计导致后续局失效）",
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    220,
+                    300
+                ],
+                "end": [
+                    1150,
+                    300
+                ],
+                "duration": 320
+            }
+        },
+        "post_delay": 700,
+        "next": [
+            "StarConquestRegionPickL",
+            "StarConquestRegionPickM",
+            "StarConquestRegionPickR",
+            "StarConquestRegionConfirm"
+        ]
+    },
+    "StarConquestRegionRight1": {
+        "desc": "拖到最右页：遥远星域II / 宇宙深处I / 宇宙深处II —— 第 1/3 次拖动（展开成独立节点，避免 max_hit 按整任务累计导致后续局失效）",
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    1150,
+                    300
+                ],
+                "end": [
+                    220,
+                    300
+                ],
+                "duration": 320
+            }
+        },
+        "post_delay": 700,
+        "next": [
+            "StarConquestRegionRight2"
+        ]
+    },
+    "StarConquestRegionRight2": {
+        "desc": "拖到最右页：遥远星域II / 宇宙深处I / 宇宙深处II —— 第 2/3 次拖动（展开成独立节点，避免 max_hit 按整任务累计导致后续局失效）",
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    1150,
+                    300
+                ],
+                "end": [
+                    220,
+                    300
+                ],
+                "duration": 320
+            }
+        },
+        "post_delay": 700,
+        "next": [
+            "StarConquestRegionRight3"
+        ]
+    },
+    "StarConquestRegionRight3": {
+        "desc": "拖到最右页：遥远星域II / 宇宙深处I / 宇宙深处II —— 第 3/3 次拖动（展开成独立节点，避免 max_hit 按整任务累计导致后续局失效）",
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    1150,
+                    300
+                ],
+                "end": [
+                    220,
+                    300
+                ],
+                "duration": 320
+            }
+        },
+        "post_delay": 700,
+        "next": [
+            "StarConquestRegionPickL",
+            "StarConquestRegionPickM",
+            "StarConquestRegionPickR",
+            "StarConquestRegionConfirm"
+        ]
+    },
+    "StarConquestStrayTrain": {
+        "desc": "随机刷出的升级会在任意环节直接弹「选择训练」：认到就点中间选掉，回等待循环。它同时挂在入口候选里，任何界面出现都能就地处理",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    535,
+                    15,
+                    210,
+                    45
+                ],
+                "expected": [
+                    "选择训练"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    645,
+                    400
+                ]
+            }
+        },
+        "post_delay": 900,
+        "next": [
+            "StarConquestBattleWait"
+        ]
+    }
+}

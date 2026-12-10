@@ -1,0 +1,214 @@
+{
+    "task": [
+        {
+            "name": "群星征服战",
+            "label": "$Task.StarConquest",
+            "entry": "StarConquest",
+            "description": "$Task.StarConquest.desc",
+            "group": [
+                "standalone"
+            ],
+            "option": [
+                "群星征服战局数",
+                "群星征服战关卡"
+            ]
+        }
+    ],
+    "option": {
+        "群星征服战局数": {
+            "type": "input",
+            "label": "$Option.StarConquest.Rounds",
+            "inputs": [
+                {
+                    "name": "rounds",
+                    "label": "$Option.StarConquest.Rounds",
+                    "description": "$Option.StarConquest.Rounds.desc",
+                    "default": "10",
+                    "pipeline_type": "int",
+                    "verify": "^[1-9][0-9]*$",
+                    "pattern_msg": "$Option.StarConquest.Rounds.msg"
+                }
+            ],
+            "pipeline_override": {
+                "StarConquestLoop": {
+                    "max_hit": "{rounds}"
+                }
+            }
+        },
+        "群星征服战关卡": {
+            "type": "select",
+            "label": "$Option.StarConquest.Region",
+            "description": "$Option.StarConquest.Region.desc",
+            "cases": [
+                {
+                    "name": "最新",
+                    "label": "$Option.StarConquest.Region.Latest",
+                    "pipeline_override": {}
+                },
+                {
+                    "name": "近邻星系I",
+                    "label": "$Option.StarConquest.Region.0",
+                    "pipeline_override": {
+                        "StarConquestRegionGate": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "选择星域"
+                                    ]
+                                }
+                            },
+                            "next": [
+                                "StarConquestRegionLeft1"
+                            ]
+                        },
+                        "StarConquestRegionPickL": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "近邻星系I"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "近邻星系II",
+                    "label": "$Option.StarConquest.Region.1",
+                    "pipeline_override": {
+                        "StarConquestRegionGate": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "选择星域"
+                                    ]
+                                }
+                            },
+                            "next": [
+                                "StarConquestRegionLeft1"
+                            ]
+                        },
+                        "StarConquestRegionPickM": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "近邻星系II"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "遥远星域I",
+                    "label": "$Option.StarConquest.Region.2",
+                    "pipeline_override": {
+                        "StarConquestRegionGate": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "选择星域"
+                                    ]
+                                }
+                            },
+                            "next": [
+                                "StarConquestRegionLeft1"
+                            ]
+                        },
+                        "StarConquestRegionPickR": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "遥远星域I"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "遥远星域II",
+                    "label": "$Option.StarConquest.Region.3",
+                    "pipeline_override": {
+                        "StarConquestRegionGate": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "选择星域"
+                                    ]
+                                }
+                            },
+                            "next": [
+                                "StarConquestRegionRight1"
+                            ]
+                        },
+                        "StarConquestRegionPickL": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "遥远星域II"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "宇宙深处I",
+                    "label": "$Option.StarConquest.Region.4",
+                    "pipeline_override": {
+                        "StarConquestRegionGate": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "选择星域"
+                                    ]
+                                }
+                            },
+                            "next": [
+                                "StarConquestRegionRight1"
+                            ]
+                        },
+                        "StarConquestRegionPickM": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "宇宙深处I"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "宇宙深处II",
+                    "label": "$Option.StarConquest.Region.5",
+                    "pipeline_override": {
+                        "StarConquestRegionGate": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "选择星域"
+                                    ]
+                                }
+                            },
+                            "next": [
+                                "StarConquestRegionRight1"
+                            ]
+                        },
+                        "StarConquestRegionPickR": {
+                            "recognition": {
+                                "param": {
+                                    "expected": [
+                                        "宇宙深处II"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "default_case": "最新"
+        }
+    }
+}
